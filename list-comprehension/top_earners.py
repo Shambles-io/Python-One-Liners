@@ -9,8 +9,13 @@ for key,val in employees.items():
     if val >= 100000:
         top_earners.append((key,val))
 
+top_earners_new = [(key,val) for key,val in employees.items() if val >= 100000]
+
 print(top_earners)
 print("####################\n")
+print(top_earners_new)
+print("####################\n")
+
 
 print("Iterates through (0,1,2,3) and multiplies each element by 2")
 list_of_multiples = [x * 2 for x in range(4)]
@@ -30,4 +35,14 @@ print("####################\n")
 print("Iterate through items from 0..9, and square only the odd values")
 list_of_squares = [x ** 2 for x in range(10) if x % 2 != 0]
 print(list_of_squares)
+print("####################\n")
+
+
+text = '''
+This is a multi-line string. It can contain multiple lines of text. The
+point of the below code will be creating a list of lists of strings, where 
+each string is a word with more than three characters.
+'''
+list_of_lists = [[x for x in line.split() if len(x) > 3] for line in text.split('\n')]
+print(list_of_lists)
 print("####################\n")
